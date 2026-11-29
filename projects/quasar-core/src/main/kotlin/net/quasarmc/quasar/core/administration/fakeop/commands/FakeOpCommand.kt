@@ -17,7 +17,8 @@ object FakeOpCommand : CommandObject() {
         .then(Commands.literal("refresh")
             .executes {
                 FakeOperatorPermissionsManager.resendPermissions(it.source.playerOrThrow)
-                it.source.sendRichReply("Refreshed fakeop permission level.")
+
+                it.source.sender.sendRichMessage("Refreshed fakeop permission level.")
 
                 return@executes Command.SINGLE_SUCCESS
             })
