@@ -7,7 +7,13 @@ import net.quasarmc.quasar.core.administration.fakeop.FakeOperatorPermissionsMan
 
 object FakeOpCommand : CommandObject() {
     override val command = Commands.literal("fakeop")
-        .requires { FakeOperatorPermissionsManager.getFakePermissionLevel(it.playerOrThrow) != null }
+        .requires {
+            for (level in 4 downTo 0)
+                if (it.sender.hasPermission("quasar.core.admin.fakeop.$level"))
+                    return@requires true
+
+            return@requires false
+        }
         .then(Commands.literal("refresh")
             .executes {
                 FakeOperatorPermissionsManager.resendPermissions(it.source.playerOrThrow)

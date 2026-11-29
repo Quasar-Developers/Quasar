@@ -1,10 +1,12 @@
 package net.quasarmc.quasar.core.administration.fakeop
 
+import com.destroystokyo.paper.event.player.PlayerPostRespawnEvent
+import net.quasarmc.quasar.core.QuasarPlugin
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerJoinEvent
-import org.bukkit.event.player.PlayerRespawnEvent
 import org.bukkit.event.player.PlayerTeleportEvent
 
 /**
@@ -37,13 +39,14 @@ object FakeOperatorPermissionsManager : Listener {
 
     @EventHandler
     fun onPlayerTeleport(ev: PlayerTeleportEvent) {
-        // the server resends most player state if they switch dimensions
-        if (ev.from.world != ev.to.world)
+        // resend permissions AFTER teleporting
+        Bukkit.getScheduler().runTask(QuasarPlugin.plugin, Runnable {
             resendPermissions(ev.player)
+        })
     }
 
     @EventHandler
-    fun onPlayerRespawn(ev: PlayerRespawnEvent) {
+    fun onPostPlayerRespawn(ev: PlayerPostRespawnEvent) {
         resendPermissions(ev.player)
     }
 }

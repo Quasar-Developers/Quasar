@@ -5,6 +5,7 @@ import io.papermc.paper.annotation.DoNotUse
 import io.papermc.paper.command.brigadier.CommandSourceStack
 import io.papermc.paper.command.brigadier.Commands
 import net.quasarmc.quasar.api.item.commands.GiveCommand
+import net.quasarmc.quasar.core.administration.fakeop.commands.FakeOpCommand
 
 /**
  * Every `CommandObject` to be registered.
@@ -14,7 +15,7 @@ import net.quasarmc.quasar.api.item.commands.GiveCommand
  */
 var COMMANDS: MutableList<CommandObject> = mutableListOf(
     // add core commands here
-    QuasarCommand, GiveCommand, SuicideCommand
+    QuasarCommand, GiveCommand, SuicideCommand, FakeOpCommand
 )
 
 // (Probably use commands on the datapack if we're having)one)
