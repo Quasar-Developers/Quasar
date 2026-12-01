@@ -1,0 +1,7 @@
+# Integrated web server configuration
+web:
+  # The port that the integrated web server should listen on.
+  port: 8080
+
+  # The IP address to bind to. Change this if using a reverse proxy.
+  address: 0.0.0.0

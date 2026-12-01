@@ -40,6 +40,8 @@ import net.quasarmc.quasar.api.item.commands.GiveCommand
 import net.quasarmc.quasar.api.item.registries.CustomItemBehaviorTypeRegistry
 import net.quasarmc.quasar.api.item.registries.CustomItemRegistry
 import net.quasarmc.quasar.api.toNMSKey
+import net.quasarmc.quasar.api.web.WebManager
+import net.quasarmc.quasar.api.web.registries.WebHandlerRegistry
 import net.quasarmc.quasar.core.administration.commands.QuasarCommand
 import net.quasarmc.quasar.core.administration.fakeop.FakeOperatorPermissionsManager
 import net.quasarmc.quasar.core.registration.CoreCustomItems
@@ -95,13 +97,19 @@ class QuasarPlugin(
         LOGGER.info(QuasarBuildMetadata.sourceURL)
         LOGGER.info("=================================================")
 
+        // TODO(XWH): this is bad and will not handle config template changes/whatever
+        //            this needs a proper config system asap
+        this.saveDefaultConfig()
+
         CustomItemBehaviorTypeRegistry.registerEventHandlers(this)
         CustomItemRegistry.registerEventHandlers(this) // depends on customitembehaviortyperegistry
+        WebHandlerRegistry.registerEventHandlers(this)
 
         server.pluginManager.registerEvents(AddonManager, this)
         server.pluginManager.registerEvents(CoreCustomItems.loader, this)
         server.pluginManager.registerEvents(CustomItemManager, this)
         server.pluginManager.registerEvents(FakeOperatorPermissionsManager, this)
+        server.pluginManager.registerEvents(WebManager, this)
         server.pluginManager.registerEvents(object : Listener {
             // TODO: This should be handled by the core addon.
             @EventHandler
@@ -110,6 +118,7 @@ class QuasarPlugin(
                 ev.register("quasar", "addons", AddonRegistry)
                 ev.register("quasar", "items", CustomItemRegistry)
                 ev.register("quasar", "item_behavior_types", CustomItemBehaviorTypeRegistry)
+                ev.register("quasar", "web_handler", WebHandlerRegistry)
             }
         }, this)
 
@@ -162,6 +171,8 @@ class QuasarPlugin(
                     }))
                 .build())
         }
+
+        WebManager.init()
     }
 
     /**
