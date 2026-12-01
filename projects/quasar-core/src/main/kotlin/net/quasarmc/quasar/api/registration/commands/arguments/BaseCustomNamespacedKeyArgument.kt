@@ -1,26 +1,19 @@
 package net.quasarmc.quasar.api.registration.commands.arguments
 
-import com.mojang.brigadier.Message
 import com.mojang.brigadier.StringReader
-import com.mojang.brigadier.arguments.ArgumentType
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import io.papermc.paper.command.brigadier.MessageComponentSerializer
-import io.papermc.paper.command.brigadier.argument.ArgumentTypes
 import io.papermc.paper.command.brigadier.argument.CustomArgumentType
-import io.papermc.paper.datacomponent.DataComponentTypes
-import io.papermc.paper.registry.RegistryAccess
 import net.kyori.adventure.text.Component
 import net.quasarmc.quasar.api.isAtArgumentEnd
 import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.ICustomRegistry
-import net.quasarmc.quasar.core.QuasarPlugin
 import org.bukkit.NamespacedKey
 import org.bukkit.Registry
 import java.util.concurrent.CompletableFuture
-import kotlin.collections.iterator
 
 /**
  * Base class for namespaced key arguments. Implement parseArgument to get a string, use parseIdentifier to parse

@@ -6,7 +6,6 @@ import net.quasarmc.quasar.api.registration.events.EndReloadEvent
 import net.quasarmc.quasar.api.registration.events.RegistrationEvent
 import net.quasarmc.quasar.api.registration.events.RegistryRegistrationEvent
 import net.quasarmc.quasar.api.registration.registries.CustomRegistryRegistry
-import org.bukkit.NamespacedKey
 
 /**
  * Singleton for managing the Quasar API's registration system lifecycle

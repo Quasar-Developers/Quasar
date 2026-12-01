@@ -1,8 +1,5 @@
 package net.quasarmc.quasar.api.util.component
 
-import net.quasarmc.quasar.api.item.CustomItemBehaviorType
-import net.quasarmc.quasar.api.keyOf
-
 /**
  * An immutable map of component types to component data.
  *
