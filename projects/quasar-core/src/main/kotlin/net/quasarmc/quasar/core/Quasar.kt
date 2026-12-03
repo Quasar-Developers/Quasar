@@ -25,6 +25,7 @@ import net.quasarmc.quasar.api.web.registries.WebHandlerRegistry
 import net.quasarmc.quasar.core.administration.commands.CommandObject
 import net.quasarmc.quasar.core.administration.fakeop.FakeOperatorPermissionsManager
 import net.quasarmc.quasar.core.registration.CoreCustomItems
+import net.quasarmc.quasar.core.serverlistping.ServerListPingManager
 import org.bukkit.NamespacedKey
 import org.bukkit.command.CommandSender
 import org.bukkit.craftbukkit.entity.CraftPlayer
@@ -88,6 +89,7 @@ class QuasarPlugin(
         server.pluginManager.registerEvents(CoreCustomItems.loader, this)
         server.pluginManager.registerEvents(CustomItemManager, this)
         server.pluginManager.registerEvents(FakeOperatorPermissionsManager, this)
+        server.pluginManager.registerEvents(ServerListPingManager, this)
         server.pluginManager.registerEvents(WebManager, this)
         server.pluginManager.registerEvents(object : Listener {
             // TODO: This should be handled by the core addon.
