@@ -1,6 +1,7 @@
 package net.quasarmc.quasar.api.item
 
 import io.papermc.paper.datacomponent.DataComponentType
+import io.papermc.paper.event.player.PlayerPickBlockEvent
 import io.papermc.paper.persistence.PersistentDataKey
 import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.CustomResourcePointer
@@ -90,6 +91,11 @@ open class CustomItem(
      * Called when this item receives a BlockBreakEvent
      */
     open fun onBlockBreak(ev: BlockBreakEvent) {}
+
+    /**
+     * Called when this item receives a PlayerPickBlockEvent
+     */
+    open fun onPickBlock(ev: PlayerPickBlockEvent) {}
 
     companion object {
         /**

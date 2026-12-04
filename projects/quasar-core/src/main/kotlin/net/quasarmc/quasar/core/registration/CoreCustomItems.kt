@@ -10,7 +10,7 @@ import net.quasarmc.quasar.api.item.registries.CustomItemRegistry
 import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.HardcodedCustomRegistryLoader
 import net.quasarmc.quasar.core.administration.items.AdminEraseEntityItem
-import net.quasarmc.quasar.core.administration.items.PlantTrimmerItem
+import net.quasarmc.quasar.core.constructiontools.PlantManipulator
 import org.bukkit.Material
 import org.bukkit.attribute.Attribute
 import org.bukkit.attribute.AttributeModifier
@@ -65,11 +65,21 @@ object CoreCustomItems {
             .build()
     }
 
-    val PLANT_TRIMMER = loader.register(keyOf("quasar.core", "plant_trimmer")) {
-        PlantTrimmerItem.Builder(keyOf("quasar.core", "plant_trimmer"), Material.POISONOUS_POTATO)
+    val ADMIN_PLANT_MANIPULATOR = loader.register(keyOf("quasar.core", "admin_plant_manipulator")) {
+        PlantManipulator.Builder(keyOf("quasar.core", "admin_plant_manipulator"), Material.POISONOUS_POTATO)
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("minecraft", "shears"))
-            .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Plant Trimmer"))
-            .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(createFormatted("Trims cave vines, nether vines, and kelp to stop them from growing."))))
+            .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Admin Plant Manipulator"))
+            .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(
+                createFormatted("<c:yellow>Manipulates plants.</c>"),
+                createFormatted(""),
+                createFormatted("<c:white><c:grey>LMB:</c> Cut from current block.</c>"),
+                createFormatted("<c:white><c:grey>RMB:</c> Cut until current block.</c>"),
+                createFormatted("<c:white><c:grey>MMB:</c> Grow one block</c>"),
+                createFormatted(""),
+                createFormatted("<c:grey>Any operation on a vine will lock it and stop it from growing on its own.</c>"),
+                createFormatted("<c:grey>Pressing RMB on the tip of a vine will do this without changing the vine.</c>"),
+                createFormatted(""),
+                createFormatted("<c:dark_purple><i>\"All that grinding towards HV just for <b>this</b>??????\"</i></c>"))))
             .setComponent(DataComponentTypes.RARITY, ItemRarity.EPIC)
             .setComponent(DataComponentTypes.MAX_STACK_SIZE, 1)
             .removeComponent(DataComponentTypes.FOOD)

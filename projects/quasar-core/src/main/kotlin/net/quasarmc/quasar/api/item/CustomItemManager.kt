@@ -1,5 +1,6 @@
 package net.quasarmc.quasar.api.item
 
+import io.papermc.paper.event.player.PlayerPickBlockEvent
 import net.quasarmc.quasar.api.item.registries.CustomItemRegistry
 import net.quasarmc.quasar.core.QuasarPlugin
 import org.bukkit.NamespacedKey
@@ -12,6 +13,8 @@ import org.bukkit.inventory.ItemStack
 
 /**
  * Plumbing for custom item events.
+ *
+ * TODO(XWH): clean this up this is getting silly...
  */
 object CustomItemManager : Listener {
     @EventHandler
@@ -38,6 +41,15 @@ object CustomItemManager : Listener {
             return
 
         getCustomItem(item)?.onBlockBreak(ev)
+    }
+
+    @EventHandler
+    private fun onPickBlock(ev: PlayerPickBlockEvent) {
+        val item = ev.player.inventory.itemInMainHand
+        if (item.isEmpty)
+            return
+
+        getCustomItem(item)?.onPickBlock(ev)
     }
 
     private fun getCustomItem(item: ItemStack): CustomItem? {
