@@ -16,7 +16,7 @@ permissions:
     children:
       quasar.core.admin.erase_entity:
         description: Allow use of the Entity Eraser
-        default:     false
+        default:     op
       quasar.core.admin.fakeop:
         description: Spoof the client being a certain permission level.
         default:     false
@@ -28,7 +28,7 @@ permissions:
           quasar.core.admin.fakeop.4: { description: "Permission Level 4", default: false }
       quasar.core.admin.command.give:
         description: Quasar give command
-        default:     false
+        default:     op
       quasar.core.admin.command.suicide:
         description: /kill for regular players
         default:     true
@@ -40,7 +40,7 @@ permissions:
     children:
       quasar.core.debug.registry:
         description: Tools for examining and manipulating registries.
-        default:     false
+        default:     op
       quasar.core.debug.command.sudo:
         description: sudo make me a sandwich
-        default:     false
+        default:     op
