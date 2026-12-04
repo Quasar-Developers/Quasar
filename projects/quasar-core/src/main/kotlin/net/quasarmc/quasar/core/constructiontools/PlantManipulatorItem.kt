@@ -102,7 +102,7 @@ class PlantManipulatorItem(
             last = last.getRelative(0, -towardsRoot[ev.block.type]!!, 0)
 
         val newTip = last.getRelative(0, -towardsRoot[ev.block.type]!!, 0)
-        if (!newTip.isReplaceable || needsWater[ev.block.type]!! && newTip.type != Material.WATER)
+        if (newTip.type != if (needsWater[ev.block.type]!!) { Material.WATER } else { Material.AIR })
             return
 
         last.type = toStems[ev.block.type]!!
@@ -113,7 +113,7 @@ class PlantManipulatorItem(
 
     private fun cut(block: Block, stride: Int, replacement: Material) {
         var cursor = block
-        while (cursor.type in stems) {
+        while (cursor.type in tips || cursor.type in stems) {
             cursor.type = replacement
             cursor = cursor.getRelative(0, stride, 0)
         }
