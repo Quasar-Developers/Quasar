@@ -2,9 +2,9 @@ package net.quasarmc.quasar.core.registration
 
 import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.datacomponent.item.ItemAttributeModifiers
-import io.papermc.paper.datacomponent.item.ItemLore
 import io.papermc.paper.registry.keys.SoundEventKeys
 import net.quasarmc.quasar.api.createFormatted
+import net.quasarmc.quasar.api.createFormattedLore
 import net.quasarmc.quasar.api.item.CustomItem
 import net.quasarmc.quasar.api.item.registries.CustomItemRegistry
 import net.quasarmc.quasar.api.keyOf
@@ -33,7 +33,11 @@ object CoreCustomItems {
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("quasar", "beam"))
             .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Virtual Sin Forgiveness"))
             .setComponent(DataComponentTypes.CUSTOM_NAME, createFormatted("<!i><b><c:white><shadow:green>Virtual Sin Forgiveness</shadow></c></b></!i>"))
-            .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(createFormatted("And you will know my name is the Lord when I lay my vengeance upon you"))))
+            .setComponent(DataComponentTypes.LORE, createFormattedLore("""
+                <c:yellow><b>You know what it does.</b></c>
+                
+                <c:dark_purple><i>"<c:green>TRUST me you should definitely turn violent and kill everyone with this.</c>"</i></c>
+            """.trimIndent()))
             .setComponent(DataComponentTypes.RARITY, ItemRarity.EPIC)
             .setComponent(DataComponentTypes.MAX_STACK_SIZE, 1)
             .setComponent(DataComponentTypes.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.itemAttributes()
@@ -57,7 +61,11 @@ object CoreCustomItems {
             .deleteInventory(false)
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("minecraft", "iron_ingot"))
             .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Entity Eraser"))
-            .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(createFormatted("Kills entities and removes their loot."))))
+            .setComponent(DataComponentTypes.LORE, createFormattedLore("""
+                <c:yellow>Kills entities and removes their loot.</c>
+                
+                <c:dark_purple><i>"Raiders hate this one simple trick"</i></c>
+            """.trimIndent()))
             .setComponent(DataComponentTypes.RARITY, ItemRarity.EPIC)
             .setComponent(DataComponentTypes.MAX_STACK_SIZE, 1)
             .removeComponent(DataComponentTypes.FOOD)
@@ -69,17 +77,18 @@ object CoreCustomItems {
         PlantManipulatorItem.Builder(keyOf("quasar.core", "admin_plant_manipulator"), Material.POISONOUS_POTATO)
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("minecraft", "shears"))
             .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Admin Plant Manipulator"))
-            .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(
-                createFormatted("<c:yellow>Manipulates plants.</c>"),
-                createFormatted(""),
-                createFormatted("<c:white><c:grey>LMB:</c> Cut from current block.</c>"),
-                createFormatted("<c:white><c:grey>RMB:</c> Cut until current block.</c>"),
-                createFormatted("<c:white><c:grey>MMB:</c> Grow one block</c>"),
-                createFormatted(""),
-                createFormatted("<c:grey>Any operation on a vine will lock it and stop it from growing on its own.</c>"),
-                createFormatted("<c:grey>Pressing RMB on the tip of a vine will do this without changing the vine.</c>"),
-                createFormatted(""),
-                createFormatted("<c:dark_purple><i>\"All that grinding towards HV just for <b>this</b>??????\"</i></c>"))))
+            .setComponent(DataComponentTypes.LORE, createFormattedLore("""
+                <c:yellow>Manipulates plants.</c>
+                
+                <c:grey>LMB:</c> Cut from current block.
+                <c:grey>RMB:</c> Cut until current block.
+                <c:grey>MMB:</c> Grow one block
+                
+                <c:grey>Any operation on a vine will lock it and stop it from growing on its own.</c>
+                <c:grey>Pressing RMB on the tip of a vine will do this without changing the vine.</c>
+                
+                <c:dark_purple><i>"All that grinding towards HV just for <b>this</b>??????"</i></c>
+            """.trimIndent()))
             .setComponent(DataComponentTypes.RARITY, ItemRarity.EPIC)
             .setComponent(DataComponentTypes.MAX_STACK_SIZE, 1)
             .removeComponent(DataComponentTypes.FOOD)

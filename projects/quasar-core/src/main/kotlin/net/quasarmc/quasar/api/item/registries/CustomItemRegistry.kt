@@ -1,8 +1,8 @@
 package net.quasarmc.quasar.api.item.registries
 
 import io.papermc.paper.datacomponent.DataComponentTypes
-import io.papermc.paper.datacomponent.item.ItemLore
 import net.quasarmc.quasar.api.createFormatted
+import net.quasarmc.quasar.api.createFormattedLore
 import net.quasarmc.quasar.api.item.CustomItem
 import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.SimpleCustomRegistry
@@ -14,7 +14,15 @@ object CustomItemRegistry : SimpleCustomRegistry<CustomItem>(keyOf("quasar", "it
         CustomItem.Builder(keyOf("quasar.api", "debug_item"), Material.POISONOUS_POTATO)
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("quasar", "debug"))
             .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("debug item"))
-            .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(createFormatted("<red>You shouldn't have this!!!</red>"))))
+            .setComponent(DataComponentTypes.LORE, createFormattedLore("""
+                <c:red><b>You shouldn't have this!!!</b></c:red>
+                
+                Some kind of <c:green>perfectly generic object</c>. It's completely
+                useless and does absolutely nothing. If you see this, then
+                <c:red>something is probably wrong with the plugin</c>.
+                
+                <c:dark_purple><i>"You clearly don't own a <!i>████████████████</!i>."</i></c>
+            """.trimIndent()))
             .setComponent(DataComponentTypes.RARITY, ItemRarity.EPIC)
             .setComponent(DataComponentTypes.MAX_STACK_SIZE, 1)
             .removeComponent(DataComponentTypes.FOOD)

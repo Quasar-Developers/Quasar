@@ -1,6 +1,7 @@
 package net.quasarmc.quasar.api
 
 import com.mojang.brigadier.StringReader
+import io.papermc.paper.datacomponent.item.ItemLore
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.minimessage.MiniMessage
 import net.minecraft.resources.Identifier
@@ -17,6 +18,16 @@ fun keyOf(namespace: String, key: String) = NamespacedKey(namespace, key)
  * Format text with minimessage
  */
 fun createFormatted(text: String): Component = MiniMessage.miniMessage().deserialize(text)
+
+/**
+ * Format multiline text and split it into lines
+ */
+fun createFormattedLines(text: String): List<Component> = text.split('\n').map { createFormatted(it) }
+
+/**
+ * Format lore text.
+ */
+fun createFormattedLore(text: String): ItemLore = ItemLore.lore(text.split('\n').map { createFormatted("<!i>$it</!i>") })
 
 /**
  * Check if a reader is at the end of the string or the next character is whitespace
