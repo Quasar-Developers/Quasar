@@ -10,6 +10,7 @@ import net.quasarmc.quasar.api.item.registries.CustomItemRegistry
 import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.HardcodedCustomRegistryLoader
 import net.quasarmc.quasar.core.administration.items.AdminEraseEntityItem
+import net.quasarmc.quasar.core.administration.items.PlantTrimmerItem
 import org.bukkit.Material
 import org.bukkit.attribute.Attribute
 import org.bukkit.attribute.AttributeModifier
@@ -57,6 +58,18 @@ object CoreCustomItems {
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("minecraft", "iron_ingot"))
             .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Entity Eraser"))
             .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(createFormatted("Kills entities and removes their loot."))))
+            .setComponent(DataComponentTypes.RARITY, ItemRarity.EPIC)
+            .setComponent(DataComponentTypes.MAX_STACK_SIZE, 1)
+            .removeComponent(DataComponentTypes.FOOD)
+            .removeComponent(DataComponentTypes.CONSUMABLE)
+            .build()
+    }
+
+    val PLANT_TRIMMER = loader.register(keyOf("quasar.core", "plant_trimmer")) {
+        PlantTrimmerItem.Builder(keyOf("quasar.core", "plant_trimmer"), Material.POISONOUS_POTATO)
+            .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("minecraft", "shears"))
+            .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Plant Trimmer"))
+            .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(createFormatted("Trims cave vines, nether vines, and kelp to stop them from growing."))))
             .setComponent(DataComponentTypes.RARITY, ItemRarity.EPIC)
             .setComponent(DataComponentTypes.MAX_STACK_SIZE, 1)
             .removeComponent(DataComponentTypes.FOOD)

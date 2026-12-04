@@ -5,7 +5,7 @@ import net.quasarmc.quasar.core.QuasarPlugin
 import org.bukkit.NamespacedKey
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
-import org.bukkit.event.player.PlayerInteractAtEntityEvent
+import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.event.player.PlayerInteractEntityEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.inventory.ItemStack
@@ -29,6 +29,15 @@ object CustomItemManager : Listener {
             return
 
         getCustomItem(item)?.onInteractEntity(ev)
+    }
+
+    @EventHandler
+    private fun onBlockBreak(ev: BlockBreakEvent) {
+        val item = ev.player.inventory.itemInMainHand
+        if (item.isEmpty)
+            return
+
+        getCustomItem(item)?.onBlockBreak(ev)
     }
 
     private fun getCustomItem(item: ItemStack): CustomItem? {

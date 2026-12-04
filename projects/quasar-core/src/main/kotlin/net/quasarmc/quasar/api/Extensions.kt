@@ -5,6 +5,8 @@ import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.minimessage.MiniMessage
 import net.minecraft.resources.Identifier
 import org.bukkit.NamespacedKey
+import org.bukkit.block.Block
+import org.bukkit.block.data.BlockData
 
 /**
  * Shorthand for constructing a [NamespacedKey]
@@ -27,3 +29,39 @@ fun StringReader.isAtArgumentEnd(): Boolean = !this.canRead() || this.peek() == 
 fun Identifier.toBukkitKey(): NamespacedKey = NamespacedKey(this.namespace, this.path)
 
 fun NamespacedKey.toNMSKey(): Identifier = Identifier.fromNamespaceAndPath(this.namespace, this.key)
+
+/**
+ * Mutate a block's blockstate.
+ *
+ * @throws IllegalArgumentException The blockdata did not match the specified type
+ */
+inline fun <reified TData : BlockData> Block.mutateData(mutator: (state: TData) -> Unit): Block {
+    val data = this.blockData
+    if (data !is TData)
+        throw IllegalArgumentException("Expected blockdata to be ${TData::class.java.simpleName} but got ${data.javaClass.simpleName}")
+
+    this.blockData = data.apply(mutator)
+
+    return this
+}
+
+/**
+ * Mutate a block's blockstate without type checking.
+ */
+inline fun <reified TData : BlockData> Block.mutateUnsafe(mutator: (state: TData) -> Unit): Block {
+    this.blockData = (this.blockData as TData).apply(mutator)
+    return this
+}
+
+/**
+ * Mutate a block's blockstate if it matches the specified type
+ */
+inline fun <reified TData : BlockData> Block.mutateIfMatches(mutator: (state: TData) -> Unit): Block {
+    val data = this.blockData
+    if (data !is TData)
+        return this
+
+    this.blockData = data.apply(mutator)
+
+    return this
+}

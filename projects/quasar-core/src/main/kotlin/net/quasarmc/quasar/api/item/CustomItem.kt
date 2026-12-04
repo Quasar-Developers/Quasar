@@ -7,6 +7,7 @@ import net.quasarmc.quasar.api.registration.CustomResourcePointer
 import net.quasarmc.quasar.api.util.component.CustomComponentMap
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
+import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.event.player.PlayerInteractEntityEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.inventory.ItemStack
@@ -84,6 +85,11 @@ open class CustomItem(
      * Called when this item receives a PlayerInteractEntityEvent
      */
     open fun onInteractEntity(ev: PlayerInteractEntityEvent) {}
+
+    /**
+     * Called when this item receives a BlockBreakEvent
+     */
+    open fun onBlockBreak(ev: BlockBreakEvent) {}
 
     companion object {
         /**
