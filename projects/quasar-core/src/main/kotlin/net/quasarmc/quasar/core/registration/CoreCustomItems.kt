@@ -10,7 +10,7 @@ import net.quasarmc.quasar.api.item.registries.CustomItemRegistry
 import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.HardcodedCustomRegistryLoader
 import net.quasarmc.quasar.core.administration.items.AdminEraseEntityItem
-import net.quasarmc.quasar.core.constructiontools.PlantManipulator
+import net.quasarmc.quasar.core.constructiontools.PlantManipulatorItem
 import org.bukkit.Material
 import org.bukkit.attribute.Attribute
 import org.bukkit.attribute.AttributeModifier
@@ -66,7 +66,7 @@ object CoreCustomItems {
     }
 
     val ADMIN_PLANT_MANIPULATOR = loader.register(keyOf("quasar.core", "admin_plant_manipulator")) {
-        PlantManipulator.Builder(keyOf("quasar.core", "admin_plant_manipulator"), Material.POISONOUS_POTATO)
+        PlantManipulatorItem.Builder(keyOf("quasar.core", "admin_plant_manipulator"), Material.POISONOUS_POTATO)
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("minecraft", "shears"))
             .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Admin Plant Manipulator"))
             .setComponent(DataComponentTypes.LORE, ItemLore.lore(listOf(

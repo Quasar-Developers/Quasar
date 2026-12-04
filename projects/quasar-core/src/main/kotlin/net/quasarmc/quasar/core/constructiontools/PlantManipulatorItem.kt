@@ -18,7 +18,7 @@ import org.bukkit.inventory.ItemStack
  *
  * This code is awful holy shit.
  */
-class PlantManipulator(
+class PlantManipulatorItem(
     identifier: NamespacedKey,
     prototype: ItemStack,
     behavior: CustomComponentMap<CustomItemBehaviorType<Any>, Any>
@@ -119,9 +119,9 @@ class PlantManipulator(
         }
     }
 
-    class Builder(identifier: NamespacedKey, material: Material) : CustomItemBuilder<Builder, PlantManipulator>(identifier, material) {
-        override fun build(): PlantManipulator {
-            val item = PlantManipulator(identifier, ItemStack.of(material), behavior.build())
+    class Builder(identifier: NamespacedKey, material: Material) : CustomItemBuilder<Builder, PlantManipulatorItem>(identifier, material) {
+        override fun build(): PlantManipulatorItem {
+            val item = PlantManipulatorItem(identifier, ItemStack.of(material), behavior.build())
 
             augment(item)
 
