@@ -2,7 +2,7 @@ package net.quasarmc.quasar.core.administration.items
 
 import net.quasarmc.quasar.api.item.CustomItem
 import net.quasarmc.quasar.api.item.CustomItemBehaviorType
-import net.quasarmc.quasar.api.mutateIfMatches
+import net.quasarmc.quasar.api.mutateDataIfMatches
 import net.quasarmc.quasar.api.util.component.CustomComponentMap
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
@@ -35,7 +35,7 @@ class PlantTrimmerItem(
         ev.isCancelled = true
         ev.block.breakNaturally(ev.player.activeItem)
 
-        ev.block.getRelative(0, offset, 0).mutateIfMatches<Ageable> {
+        ev.block.getRelative(0, offset, 0).mutateDataIfMatches<Ageable> {
             it.age = 25
         }
     }

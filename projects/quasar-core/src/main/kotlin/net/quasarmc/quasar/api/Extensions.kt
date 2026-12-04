@@ -48,7 +48,7 @@ inline fun <reified TData : BlockData> Block.mutateData(mutator: (state: TData) 
 /**
  * Mutate a block's blockstate without type checking.
  */
-inline fun <reified TData : BlockData> Block.mutateUnsafe(mutator: (state: TData) -> Unit): Block {
+inline fun <reified TData : BlockData> Block.mutateDataUnsafe(mutator: (state: TData) -> Unit): Block {
     this.blockData = (this.blockData as TData).apply(mutator)
     return this
 }
@@ -56,7 +56,7 @@ inline fun <reified TData : BlockData> Block.mutateUnsafe(mutator: (state: TData
 /**
  * Mutate a block's blockstate if it matches the specified type
  */
-inline fun <reified TData : BlockData> Block.mutateIfMatches(mutator: (state: TData) -> Unit): Block {
+inline fun <reified TData : BlockData> Block.mutateDataIfMatches(mutator: (state: TData) -> Unit): Block {
     val data = this.blockData
     if (data !is TData)
         return this
