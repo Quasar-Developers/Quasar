@@ -27,7 +27,7 @@ fun createFormattedLines(text: String): List<Component> = text.split('\n').map {
 /**
  * Format lore text.
  */
-fun createFormattedLore(text: String): ItemLore = ItemLore.lore(text.split('\n').map { createFormatted("<!i>$it</!i>") })
+fun createFormattedLore(text: String): ItemLore = ItemLore.lore(text.split('\n').map { createFormatted("<!i><c:white>$it</c></!i>") })
 
 /**
  * Check if a reader is at the end of the string or the next character is whitespace
