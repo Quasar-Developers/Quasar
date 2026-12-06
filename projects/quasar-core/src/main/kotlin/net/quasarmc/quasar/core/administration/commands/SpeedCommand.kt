@@ -8,6 +8,7 @@ import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSele
 
 object SpeedCommand : CommandObject() {
     override val command = Commands.literal("speed")
+        .requires { it.sender.hasPermission("quasar.core.admin.command.speed") }
         .then(Commands.argument("player", ArgumentTypes.player())
             .then(Commands.literal("walk")
                 .then(Commands.argument("speed", FloatArgumentType.floatArg(-10.0f, 10.0f))

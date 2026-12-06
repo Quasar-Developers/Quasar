@@ -29,6 +29,9 @@ permissions:
       quasar.core.admin.command.give:
         description: Quasar give command
         default:     op
+      quasar.core.admin.command.speed:
+        description: Adjusts walking/flight speed
+        default:     op
       quasar.core.admin.command.suicide:
         description: /kill for regular players
         default:     true
