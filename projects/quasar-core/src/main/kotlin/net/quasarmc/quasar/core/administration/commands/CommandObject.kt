@@ -15,7 +15,7 @@ import net.quasarmc.quasar.core.administration.fakeop.commands.FakeOpCommand
  */
 var COMMANDS: MutableList<CommandObject> = mutableListOf(
     // add core commands here
-    QuasarCommand, GiveCommand, SuicideCommand, FakeOpCommand
+    QuasarCommand, GiveCommand, SuicideCommand, FakeOpCommand, SpeedCommand
 )
 
 // (Probably use commands on the datapack if we're having)one)
