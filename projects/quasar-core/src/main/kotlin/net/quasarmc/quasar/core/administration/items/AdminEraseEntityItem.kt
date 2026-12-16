@@ -1,10 +1,8 @@
 package net.quasarmc.quasar.core.administration.items
 
 import net.kyori.adventure.key.Key
-import net.quasarmc.quasar.api.item.CustomItem
 import net.quasarmc.quasar.api.item.CustomItemBehaviorType
 import net.quasarmc.quasar.api.util.component.CustomComponentMap
-import net.quasarmc.quasar.core.QuasarPlugin
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.Particle
@@ -48,7 +46,9 @@ class AdminEraseEntityItem(
      * Draw an effect indicating admin action (aura)
      */
     val spawnParticles: Boolean
-) : CustomItem(identifier, prototype, behavior) {
+) : RestrictedItem(identifier, prototype, behavior) {
+    override val permissions = listOf("quasar.core.admin.erase_entity")
+
     override fun onInteract(ev: PlayerInteractEvent) {
         if (!doPermissionCheck(ev.player, ev.hand))
             return
@@ -64,23 +64,6 @@ class AdminEraseEntityItem(
             return
 
         erase(ev.player, ev.rightClicked)
-    }
-
-    private fun doPermissionCheck(player: Player, hand: EquipmentSlot?): Boolean {
-        if (!player.hasPermission("quasar.core.admin.erase_entity")) {
-            player.sendRichMessage("<c:red><i>The artifact fizzles away in your hand</i></c:red>")
-            when (hand) {
-                EquipmentSlot.HAND -> player.inventory.setItemInMainHand(null)
-                EquipmentSlot.OFF_HAND -> player.inventory.setItemInOffHand(null)
-                else -> {}
-            }
-
-            QuasarPlugin.LOGGER.info("Blocked ${player.name} from using the erase entity tool.")
-
-            return false
-        }
-
-        return true
     }
 
     private fun erase(player: Player, target: Entity) {

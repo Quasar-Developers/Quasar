@@ -26,6 +26,9 @@ permissions:
           quasar.core.admin.fakeop.2: { description: "Permission Level 2", default: false }
           quasar.core.admin.fakeop.3: { description: "Permission Level 3", default: false }
           quasar.core.admin.fakeop.4: { description: "Permission Level 4", default: false }
+      quasar.core.admin.navigation_wand:
+        description: Allow use of the navigation wand
+        default:     op
       quasar.core.admin.command.give:
         description: Quasar give command
         default:     op
