@@ -3,10 +3,7 @@ package net.quasarmc.quasar.core.administration.items
 import net.quasarmc.quasar.api.item.CustomItemBehaviorType
 import net.quasarmc.quasar.api.toVector
 import net.quasarmc.quasar.api.util.component.CustomComponentMap
-import org.bukkit.FluidCollisionMode
-import org.bukkit.Location
-import org.bukkit.Material
-import org.bukkit.NamespacedKey
+import org.bukkit.*
 import org.bukkit.block.BlockFace
 import org.bukkit.entity.Player
 import org.bukkit.event.Event
@@ -21,6 +18,15 @@ class NavigationWandItem(
     prototype: ItemStack,
     behavior: CustomComponentMap<CustomItemBehaviorType<Any>, Any>
 ) : RestrictedItem(identifier, prototype, behavior) {
+    companion object {
+        /**
+         * Stupid hack to handle a click firing both a LEFT_CLICK_BLOCK and LEFT_CLICK_AIR event
+         * in lieu of an actual working solution.
+         */
+        var lastPlayer: Player? = null
+        var lastTick: Int = 0
+    }
+
     val MAX_DISTANCE = 16 * 30; // 30 chunks
 
     override val permissions = listOf("quasar.core.admin.navigation_wand")
@@ -28,7 +34,8 @@ class NavigationWandItem(
     override fun onInteract(ev: PlayerInteractEvent) {
         if (!(ev.action == Action.LEFT_CLICK_BLOCK || ev.action == Action.LEFT_CLICK_AIR) ||
             ev.action == Action.LEFT_CLICK_BLOCK && ev.useInteractedBlock() == Event.Result.DENY ||
-            !doPermissionCheck(ev.player, ev.hand))
+            !doPermissionCheck(ev.player, ev.hand) ||
+            lastPlayer == ev.player && lastTick == Bukkit.getCurrentTick()) // evil hack
             return
 
         println(ev.player.location.rotation)
@@ -42,17 +49,39 @@ class NavigationWandItem(
             true
         )
         if (result != null) {
-            //ev.player.world.spawnParticle(Particle.LARGE_SMOKE, result.hitPosition.toLocation(ev.player.world, ev.player.yaw, ev.player.pitch), 0, 0.0, 0.0, 0.0)
             // TODO(XWH): implement direct thing to set location with relative rotation
             //            needs nms i think
-            ev.player.teleport(fixLocation(
+            val finalLocation = fixLocation(
                 result.hitPosition.toLocation(ev.player.world, ev.player.yaw, ev.player.pitch),
                 result.hitBlockFace!!,
                 ev.player
-            ))
+            )
+
+            if (!ev.player.isSneaking) {
+                ev.player.teleport(finalLocation)
+            } else {
+                ev.player.world.spawnParticle(
+                    Particle.DUST,
+                    result.hitPosition.toLocation(ev.player.world, ev.player.yaw, ev.player.pitch),
+                    0,
+                    0.0, 0.0, 0.0,
+                    Particle.DustOptions(Color.RED, 4.0f)
+                )
+                ev.player.world.spawnParticle(
+                    Particle.DUST,
+                    finalLocation,
+                    0,
+                    0.0, 0.0, 0.0,
+                    Particle.DustOptions(Color.BLUE, 4.0f)
+                )
+            }
         }
 
+        lastPlayer = ev.player
+        lastTick = Bukkit.getCurrentTick()
+
         ev.setUseInteractedBlock(Event.Result.DENY)
+        ev.setUseItemInHand(Event.Result.DENY)
     }
 
     fun fixLocation(loc: Location, face: BlockFace, player: Player): Location {
