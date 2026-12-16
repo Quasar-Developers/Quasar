@@ -1,22 +1,21 @@
 package net.quasarmc.quasar.api.registration.events
 
 import net.quasarmc.quasar.api.registration.ICustomRegistry
-import net.quasarmc.quasar.api.registration.IReloadableCustomRegistry
 import net.quasarmc.quasar.api.registration.registries.CustomRegistryRegistry
 import org.bukkit.NamespacedKey
 import org.bukkit.event.Event
 import org.bukkit.event.HandlerList
 
 /**
- * Event signaling that registries are now accepting data.
+ * Event signaling that a registry is now accepting data.
  *
  * Addons that want to add new registry objects should handle this.
  */
 class RegistrationEvent(
     /**
-     * If this event was fired as part of the Quasar API init and includes non-reloadable registries.
+     * The registry this event was fired for
      */
-    val init: Boolean = false
+    val registry: ICustomRegistry<*>
 ) : Event() {
     private companion object {
         val HANDLER_LIST = HandlerList()
@@ -37,8 +36,8 @@ class RegistrationEvent(
         registry: TRegistry,
         lambda: (registry: TRegistry) -> Unit
     ) {
-        // Don't register if the registry isn't reloadable and we aren't in init
-        if (!init && registry !is IReloadableCustomRegistry<*>)
+        // Only register if this is the registry this event is for
+        if (registry != this.registry)
             return
 
         lambda(registry)

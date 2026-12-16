@@ -5,11 +5,6 @@ import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.tree.LiteralCommandNode
 import io.papermc.paper.command.brigadier.CommandSourceStack
 import io.papermc.paper.command.brigadier.Commands
-import io.papermc.paper.command.brigadier.argument.ArgumentTypes
-import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.event.ClickEvent
-import net.kyori.adventure.text.format.TextColor
-import net.kyori.adventure.text.minimessage.MiniMessage
 import net.quasarmc.quasar.api.addon.registries.AddonRegistry
 import net.quasarmc.quasar.api.registration.RegistrationManager
 import net.quasarmc.quasar.api.registration.commands.arguments.CustomNamespacedKeyArgument
@@ -94,7 +89,7 @@ object QuasarCommand: CommandObject() {
     private fun registryReload(context: CommandContext<CommandSourceStack>): Int {
         context.source.sender.sendMessage("Reloading!")
         RegistrationManager.reload()
-        context.source.sender.sendRichMessage("Done. <c:green><click:run_command:'/quasar registry dump quasar:root'>[Dump root registry]</click></c>")
+        context.source.sender.sendRichMessage("Done. <c:green><click:run_command:'/quasar registry dump quasar.api:root'>[Dump root registry]</click></c>")
 
         return Command.SINGLE_SUCCESS
     }

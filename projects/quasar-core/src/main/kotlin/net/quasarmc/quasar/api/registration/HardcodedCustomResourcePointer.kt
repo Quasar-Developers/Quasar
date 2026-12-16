@@ -20,7 +20,6 @@ class HardcodedCustomResourcePointer<out TBase, TValue : TBase>(
     }
 
     override fun get(): TValue {
-        // todo: some kind of error for no value (it should have a value outside of registration)
         return known!!;
     }
 }

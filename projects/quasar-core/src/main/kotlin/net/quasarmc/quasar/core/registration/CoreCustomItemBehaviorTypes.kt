@@ -10,5 +10,5 @@ import net.quasarmc.quasar.api.registration.HardcodedCustomRegistryLoader
  * @see CustomItemBehaviorTypeRegistry - quasar api content / debug content
  */
 object CoreCustomItemBehaviorTypes {
-    val loader = HardcodedCustomRegistryLoader<CustomItemBehaviorType<*>>(CustomItemBehaviorTypeRegistry.identifier)
+    val loader = HardcodedCustomRegistryLoader<CustomItemBehaviorType<*>>(CustomItemBehaviorTypeRegistry)
 }

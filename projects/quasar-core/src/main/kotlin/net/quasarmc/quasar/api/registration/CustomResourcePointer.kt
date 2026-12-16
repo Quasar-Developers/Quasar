@@ -12,4 +12,6 @@ open class CustomResourcePointer<out TValue>(val key: CustomResourceKey<TValue>)
      * @throws NoSuchElementException There is no value with that key. Can be an invalid registry or ID.
      */
     open fun get(): TValue = CustomRegistryRegistry[key.registry][key.identifier] as TValue;
+
+    override fun toString(): String = "*$key"
 }
