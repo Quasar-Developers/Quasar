@@ -36,12 +36,12 @@ class NavigationWandItem(
             !doPermissionCheck(ev.player, ev.hand))
             return
 
+        ev.setUseInteractedBlock(Event.Result.DENY)
+        ev.setUseItemInHand(Event.Result.DENY)
+
         if (ev.action == Action.LEFT_CLICK_BLOCK || ev.action == Action.LEFT_CLICK_AIR) {
             if (ev.action == Action.LEFT_CLICK_BLOCK && ev.useInteractedBlock() == Event.Result.DENY)
                 return
-
-            println(ev.player.location.rotation)
-            println(ev.player.location.rotation.toVector())
 
             val result = ev.player.world.rayTraceBlocks(
                 ev.player.eyeLocation,
@@ -117,9 +117,6 @@ class NavigationWandItem(
 
         lastPlayer = ev.player
         lastTick = Bukkit.getCurrentTick()
-
-        ev.setUseInteractedBlock(Event.Result.DENY)
-        ev.setUseItemInHand(Event.Result.DENY)
     }
 
     fun fixLocation(loc: Location, face: BlockFace, player: Player): Location {
