@@ -108,6 +108,13 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
         }
 
         /**
+         * Add a member from varargs
+         */
+        fun member(vararg members: CustomResourcePointer<TValue>) {
+            members.forEach { member(it) }
+        }
+
+        /**
          * Add a raw key to the tag.
          */
         fun memberRaw(member: NamespacedKey) {
@@ -118,6 +125,13 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
          * Add a collection of raw keys to the tag.
          */
         fun memberRaw(members: Iterable<NamespacedKey>) {
+            this.members.addAll(members)
+        }
+
+        /**
+         * Add a list of members from varargs
+         */
+        fun memberRaw(vararg members: NamespacedKey) {
             this.members.addAll(members)
         }
 
@@ -133,9 +147,14 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
          * Add a reference from a collection of tag pointers
          */
         fun reference(references: Iterable<CustomTagPointer<TValue>>) {
-            references.forEach {
-                reference(it)
-            }
+            references.forEach { reference(it) }
+        }
+
+        /**
+         * Add an array of references from varargs
+         */
+        fun reference(vararg references: CustomTagPointer<TValue>) {
+            references.forEach { reference(it) }
         }
 
         /**
@@ -149,6 +168,13 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
          * Add a collection of raw references to the tag
          */
         fun referenceRaw(references: Iterable<NamespacedKey>) {
+            this.references.addAll(references)
+        }
+
+        /**
+         * Add an array of raw references from varargs
+         */
+        fun referenceRaw(vararg references: NamespacedKey) {
             this.references.addAll(references)
         }
 
