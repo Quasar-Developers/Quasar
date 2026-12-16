@@ -24,7 +24,7 @@ import org.bukkit.inventory.ItemRarity
 object CoreCustomItems {
     val loader = HardcodedCustomRegistryLoader<CustomItem>(CustomItemRegistry);
 
-    val TAG_ADMIN_ITEMS = loader.modifyTag(keyOf("quasar.core", "admin_items"), replace = true) {
+    val TAG_ADMIN_ITEMS = loader.modifyTag(keyOf("quasar.core", "admin_items")) {
         member(VIRTUAL_SIN_FORGIVENESS)
         member(ENTITY_ERASER)
         member(ADMIN_PLANT_MANIPULATOR)

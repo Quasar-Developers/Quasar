@@ -42,15 +42,25 @@ object RegistrationManager {
         CustomRegistryRegistry.freeze()
 
         // load registry data
-        for ((_, registry) in CustomRegistryRegistry.orderedIterator())
-            if ((init || registry is IReloadableCustomRegistry) &&
-                registry !is IManagedRegistry)
+        for ((_, registry) in CustomRegistryRegistry.orderedIterator()) {
+            if (
+                (init || registry is IReloadableCustomRegistry) &&
+                registry !is IManagedRegistry
+            ) {
+                QuasarPlugin.LOGGER.info("Registering ${registry.key}")
                 RegistrationEvent(registry).callEvent()
+            }
+        }
 
-        for ((_, registry) in CustomRegistryRegistry.orderedIterator())
-            if ((init || registry is IReloadableCustomRegistry) &&
-                registry !is IManagedRegistry)
+        for ((_, registry) in CustomRegistryRegistry.orderedIterator()) {
+            if (
+                (init || registry is IReloadableCustomRegistry) &&
+                registry !is IManagedRegistry
+            ) {
+                QuasarPlugin.LOGGER.info("Freezing ${registry.key}")
                 registry.freeze()
+            }
+        }
 
         // registration done
         EndReloadEvent(init).callEvent()

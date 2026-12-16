@@ -32,4 +32,6 @@ open class CustomTagPointer<TValue>(val key: CustomResourceKey<Collection<Namesp
      */
     open operator fun contains(key: CustomResourcePointer<TValue>): Boolean
         = contains(key.key)
+
+    override fun toString(): String = "*${key.registry}//#${key.identifier}"
 }

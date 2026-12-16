@@ -17,9 +17,7 @@ import net.quasarmc.quasar.api.addon.registries.AddonRegistry
 import net.quasarmc.quasar.api.item.CustomItemManager
 import net.quasarmc.quasar.api.item.registries.CustomItemBehaviorTypeRegistry
 import net.quasarmc.quasar.api.item.registries.CustomItemRegistry
-import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.RegistrationManager
-import net.quasarmc.quasar.api.registration.events.EndReloadEvent
 import net.quasarmc.quasar.api.registration.events.RegistryRegistrationEvent
 import net.quasarmc.quasar.api.registration.registries.CustomRegistryRegistry
 import net.quasarmc.quasar.api.web.WebManager
@@ -101,25 +99,6 @@ class QuasarPlugin(
                 ev.register(CustomItemRegistry, follows = setOf(CustomItemBehaviorTypeRegistry))
                 ev.register(CustomRegistryRegistry);
                 ev.register(WebHandlerRegistry)
-            }
-
-            @EventHandler
-            fun onEndReload(ev: EndReloadEvent) {
-                if (CoreCustomItems.ENTITY_ERASER in CoreCustomItems.TAG_ADMIN_ITEMS) {
-                    println("good 1")
-                }
-
-                if (keyOf("quasar.core", "entity_eraser") in CoreCustomItems.TAG_ADMIN_ITEMS) {
-                    println("good 2")
-                }
-
-                if (CustomItemRegistry.checkTag(keyOf("quasar.core", "admin_items"), CoreCustomItems.ENTITY_ERASER)) {
-                    println("good 3")
-                }
-
-                if (CustomItemRegistry.checkTag(keyOf("quasar.core", "admin_items"), keyOf("quasar.core", "entity_eraser"))) {
-                    println("good 4")
-                }
             }
         }, this)
 
