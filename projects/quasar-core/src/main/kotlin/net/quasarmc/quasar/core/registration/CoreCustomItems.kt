@@ -117,9 +117,10 @@ object CoreCustomItems {
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("minecraft", "compass"))
             .setComponent(DataComponentTypes.ITEM_NAME, createFormatted("Navigation Wand"))
             .setComponent(DataComponentTypes.LORE, createFormattedLore("""
-                <c:yellow>Worldedit navwand but evil.</c>
+                <c:yellow>WorldEdit navwand but evil.</c>
                 
                 <c:grey>LMB:</c> Teleport to clicked location.
+                <c:grey>RMB:</c> Clip through blocks.
                 
                 <c:dark_purple><i>"<c:green>I'm going to patch Worldedit FUCK I hate this thing</c>"</i></c>
             """.trimIndent()))

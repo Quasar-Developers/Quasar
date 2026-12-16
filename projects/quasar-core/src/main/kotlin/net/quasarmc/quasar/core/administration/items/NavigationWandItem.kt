@@ -32,49 +32,87 @@ class NavigationWandItem(
     override val permissions = listOf("quasar.core.admin.navigation_wand")
 
     override fun onInteract(ev: PlayerInteractEvent) {
-        if (!(ev.action == Action.LEFT_CLICK_BLOCK || ev.action == Action.LEFT_CLICK_AIR) ||
-            ev.action == Action.LEFT_CLICK_BLOCK && ev.useInteractedBlock() == Event.Result.DENY ||
-            !doPermissionCheck(ev.player, ev.hand) ||
-            lastPlayer == ev.player && lastTick == Bukkit.getCurrentTick()) // evil hack
+        if (lastPlayer == ev.player && lastTick == Bukkit.getCurrentTick() || // evil hack
+            !doPermissionCheck(ev.player, ev.hand))
             return
 
-        println(ev.player.location.rotation)
-        println(ev.player.location.rotation.toVector())
+        if (ev.action == Action.LEFT_CLICK_BLOCK || ev.action == Action.LEFT_CLICK_AIR) {
+            if (ev.action == Action.LEFT_CLICK_BLOCK && ev.useInteractedBlock() == Event.Result.DENY)
+                return
 
-        val result = ev.player.world.rayTraceBlocks(
-            ev.player.eyeLocation,
-            ev.player.location.rotation.toVector().multiply(MAX_DISTANCE),
-            MAX_DISTANCE.toDouble(),
-            FluidCollisionMode.NEVER,
-            true
-        )
-        if (result != null) {
-            // TODO(XWH): implement direct thing to set location with relative rotation
-            //            needs nms i think
-            val finalLocation = fixLocation(
-                result.hitPosition.toLocation(ev.player.world, ev.player.yaw, ev.player.pitch),
-                result.hitBlockFace!!,
-                ev.player
+            println(ev.player.location.rotation)
+            println(ev.player.location.rotation.toVector())
+
+            val result = ev.player.world.rayTraceBlocks(
+                ev.player.eyeLocation,
+                ev.player.location.rotation.toVector().multiply(MAX_DISTANCE),
+                MAX_DISTANCE.toDouble(),
+                FluidCollisionMode.NEVER,
+                true
             )
-
-            if (!ev.player.isSneaking) {
-                ev.player.teleport(finalLocation)
-            } else {
-                ev.player.world.spawnParticle(
-                    Particle.DUST,
+            if (result != null) {
+                // TODO(XWH): implement direct thing to set location with relative rotation
+                //            needs nms i think
+                val finalLocation = fixLocation(
                     result.hitPosition.toLocation(ev.player.world, ev.player.yaw, ev.player.pitch),
-                    0,
-                    0.0, 0.0, 0.0,
-                    Particle.DustOptions(Color.RED, 4.0f)
+                    result.hitBlockFace!!,
+                    ev.player
                 )
-                ev.player.world.spawnParticle(
-                    Particle.DUST,
-                    finalLocation,
-                    0,
-                    0.0, 0.0, 0.0,
-                    Particle.DustOptions(Color.BLUE, 4.0f)
+
+                if (!ev.player.isSneaking) {
+                    ev.player.teleport(finalLocation)
+                } else {
+                    ev.player.world.spawnParticle(
+                        Particle.DUST,
+                        result.hitPosition.toLocation(ev.player.world, ev.player.yaw, ev.player.pitch),
+                        0,
+                        0.0, 0.0, 0.0,
+                        Particle.DustOptions(Color.RED, 4.0f)
+                    )
+                    ev.player.world.spawnParticle(
+                        Particle.DUST,
+                        finalLocation,
+                        0,
+                        0.0, 0.0, 0.0,
+                        Particle.DustOptions(Color.BLUE, 4.0f)
+                    )
+                }
+            }
+        } else if (ev.action == Action.RIGHT_CLICK_BLOCK || ev.action == Action.RIGHT_CLICK_AIR) {
+            var target = ev.player.world.rayTraceBlocks(
+                ev.player.eyeLocation,
+                ev.player.location.rotation.toVector().multiply(MAX_DISTANCE),
+                MAX_DISTANCE.toDouble(),
+                FluidCollisionMode.NEVER,
+                true
+            )
+            if (target == null)
+                return
+
+            // raytrace through blocks
+            var attempt = 0
+            var location = Location(ev.player.world, 6565.0, 6565.0, 6565.0)
+            var face = target.hitBlockFace!!
+            while (target != null && attempt < 5) {
+                attempt += 1
+                location = target.hitPosition.toLocation(ev.player.world)
+                    .add(ev.player.location.rotation.toVector().multiply(1.0001))
+                face = target.hitBlockFace!!
+
+                target = ev.player.world.rayTraceBlocks(
+                    location,
+                    ev.player.location.rotation.toVector(),
+                    1.0,
+                    FluidCollisionMode.NEVER,
+                    true
                 )
             }
+
+            if (location.block.isSolid)
+                return
+
+            ev.player.teleport(fixLocation(location, face.oppositeFace, ev.player)
+                .setRotation(ev.player.location.rotation))
         }
 
         lastPlayer = ev.player
