@@ -80,6 +80,15 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
     fun contains(key: NamespacedKey): Boolean
 
     /**
+     * Remove all values from a tag.
+     *
+     * @param tag The tag to clear
+     *
+     * @throws IllegalStateException The registry is frozen
+     */
+    fun clearTag(tag: NamespacedKey)
+
+    /**
      * Add a single value to the key.
      *
      * @param tag The tag to modify
@@ -101,15 +110,41 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
         = keys.forEach { appendTag(tag, it) }
 
     /**
-     * Replace all values in a tag.
-     * MUST not replace the tag member container itself in order to avoid breaking tag pointers.
+     * Add a reference to a tag
      *
-     * @param tag  The tag to replace
-     * @param keys The new tag values
+     * @param tag       The tag to modify
+     * @param reference The reference to add
      *
      * @throws IllegalStateException The registry is frozen
      */
-    fun replaceTag(tag: NamespacedKey, keys: Iterable<NamespacedKey>)
+    fun appendTagReference(tag: NamespacedKey, reference: NamespacedKey)
+
+    /**
+     * Add a set of references to a tag
+     *
+     * @param tag        The tag to modify
+     * @param references The references to add
+     *
+     * @throws IllegalStateException The registry is frozen
+     */
+    fun appendTagReference(tag: NamespacedKey, references: Iterable<NamespacedKey>)
+        = references.forEach { appendTagReference(tag, it) }
+
+    /**
+     * Replace all values in a tag.
+     * MUST not replace the tag member container itself in order to avoid breaking tag pointers.
+     *
+     * @param tag        The tag to replace
+     * @param keys       The new tag values
+     * @param references The new tag references
+     *
+     * @throws IllegalStateException The registry is frozen
+     */
+    fun replaceTag(tag: NamespacedKey, keys: Iterable<NamespacedKey> = listOf(), references: Iterable<NamespacedKey> = listOf()) {
+        clearTag(tag)
+        appendTag(tag, keys)
+        appendTagReference(tag, references)
+    }
 
     /**
      * Get the items in a tag or throw an error.

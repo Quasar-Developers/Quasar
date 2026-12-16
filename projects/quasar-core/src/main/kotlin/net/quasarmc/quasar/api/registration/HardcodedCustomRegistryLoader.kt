@@ -1,7 +1,6 @@
 package net.quasarmc.quasar.api.registration
 
 import net.quasarmc.quasar.api.registration.events.RegistrationEvent
-import net.quasarmc.quasar.api.registration.registries.CustomRegistryRegistry
 import org.bukkit.NamespacedKey
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -20,7 +19,7 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
     /**
      * Tags that will be loaded into the custom registry
      */
-    private val tagPlan = HashMap<NamespacedKey, TagPlan>()
+    private val tagModifiers = ArrayList<TagModifier<TValue>>()
 
     /**
      * Add a new provider to register data for.
@@ -37,37 +36,28 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
     }
 
     /**
-     * Add a new provider to append to a tag with
+     * Modify a tag when a registry reloads.
+     * Creates it if it does not already exist.
      *
-     * @param tag      The tag to append to
-     * @param provider A provider with the values to append
+     * @param tag      The tag to modify
+     * @param replace  Replace the tag if it already exists
+     * @param modifier Lambda with changes to make to the tag
      */
-    fun appendTag(tag: NamespacedKey, provider: () -> Iterable<NamespacedKey>): CustomTagPointer<TValue> {
-        if (tag !in tagPlan)
-            tagPlan[tag] = TagPlan(CustomResourceKey(this.registry, tag))
-        val plan = tagPlan[tag]!!
-
-        plan.providers.add(provider)
-
-        return CustomTagPointer(plan.key)
+    fun modifyTag(tag: NamespacedKey, replace: Boolean = false, modifier: TagModifier<TValue>.() -> Unit): CustomTagPointer<TValue> {
+        tagModifiers.add(TagModifier(registry, replace, tag, modifier))
+        return CustomTagPointer(CustomResourceKey(this.registry, tag))
     }
 
     /**
-     * Add a new provider to replace to a tag with
+     * Modify a tag when a registry reloads.
+     * Creates it if it does not already exist.
      *
-     * @param tag      The tag to append to
-     * @param provider A provider with the values to replace
+     * @param tag      The tag to modify
+     * @param replace  Replace the tag if it already exists
+     * @param modifier Lambda with changes to make to the tag
      */
-    fun replaceTag(tag: NamespacedKey, provider: (() -> Iterable<NamespacedKey>)? = null): CustomTagPointer<TValue> {
-        if (tag !in tagPlan)
-            tagPlan[tag] = TagPlan(CustomResourceKey(this.registry, tag))
-        val plan = tagPlan[tag]!!
-
-        plan.replace = true
-        if (provider != null)
-            plan.providers.add(provider)
-
-        return CustomTagPointer(plan.key)
+    fun modifyTag(tag: CustomTagPointer<TValue>, replace: Boolean = false, modifier: TagModifier<TValue>.() -> Unit) {
+        modifyTag(tag.key.identifier, replace, modifier)
     }
 
     @EventHandler
@@ -76,8 +66,8 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
             for ((identifier, value) in plan)
                 registry.register(identifier, value.run())
 
-            for ((tag, plan) in tagPlan)
-                plan.run()
+            for (modifier in tagModifiers)
+                modifier.run(registry)
         }
     }
 
@@ -93,21 +83,93 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
         }
     }
 
-    /**
-     * A single tag to append to/replace
-     */
-    private data class TagPlan(
-        val key: CustomResourceKey<Collection<NamespacedKey>>,
-        val providers: ArrayList<() -> Iterable<NamespacedKey>> = ArrayList(),
-        var replace: Boolean = false,
+    class TagModifier<TValue>(
+        private val registry: NamespacedKey,
+        private val replace:  Boolean,
+        private val tag:      NamespacedKey,
+        private val modifier: TagModifier<TValue>.() -> Unit
     ) {
-        fun run() {
-            val registry = CustomRegistryRegistry[key.registry];
+        private val members    = arrayListOf<NamespacedKey>()
+        private val references = arrayListOf<NamespacedKey>()
+
+        /**
+         * Add a member from a resource pointer
+         */
+        fun member(member: CustomResourcePointer<TValue>) {
+            validateRegistry(member.key)
+            members.add(member.key.identifier)
+        }
+
+        /**
+         * Add a member from a collection of resource pointers
+         */
+        fun member(members: Iterable<CustomResourcePointer<TValue>>) {
+            members.forEach { member(it) }
+        }
+
+        /**
+         * Add a raw key to the tag.
+         */
+        fun memberRaw(member: NamespacedKey) {
+            members.add(member)
+        }
+
+        /**
+         * Add a collection of raw keys to the tag.
+         */
+        fun memberRaw(members: Iterable<NamespacedKey>) {
+            this.members.addAll(members)
+        }
+
+        /**
+         * Add a reference from a tag pointer
+         */
+        fun reference(reference: CustomTagPointer<TValue>) {
+            validateRegistry(reference.key, "#")
+            this.references.add(reference.key.identifier)
+        }
+
+        /**
+         * Add a reference from a collection of tag pointers
+         */
+        fun reference(references: Iterable<CustomTagPointer<TValue>>) {
+            references.forEach {
+                reference(it)
+            }
+        }
+
+        /**
+         * Add a raw reference to the tag.
+         */
+        fun referenceRaw(reference: NamespacedKey) {
+            references.add(reference)
+        }
+
+        /**
+         * Add a collection of raw references to the tag
+         */
+        fun referenceRaw(references: Iterable<NamespacedKey>) {
+            this.references.addAll(references)
+        }
+
+        /**
+         * Do not call outside [net.quasarmc.quasar.api.registration.HardcodedCustomRegistryLoader]
+         */
+        internal fun run(registry: ICustomRegistry<*>) {
+            members.clear()
+            references.clear()
+            modifier(this)
 
             if (replace)
-                registry.replaceTag(key.identifier, listOf())
-            for (provider in providers)
-                registry.appendTag(key.identifier, provider())
+                registry.replaceTag(tag, listOf())
+
+            registry.appendTag(tag, members)
+            registry.appendTagReference(tag, references)
+        }
+
+        private fun validateRegistry(resourcekey: CustomResourceKey<*>, prefix: String = "") {
+            if (resourcekey.registry != this.registry)
+                throw IllegalArgumentException("Attempted register member ${resourcekey.registry}//$prefix${resourcekey.identifier} from a different registry to tag ${this.registry}//#${this.tag}")
         }
     }
 }
