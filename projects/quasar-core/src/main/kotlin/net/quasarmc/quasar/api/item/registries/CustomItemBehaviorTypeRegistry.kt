@@ -7,7 +7,7 @@ import net.quasarmc.quasar.api.registration.SimpleCustomRegistry
 import org.bukkit.NamespacedKey
 
 object CustomItemBehaviorTypeRegistry : SimpleCustomRegistry<CustomItemBehaviorType<*>>(
-    keyOf("quasar", "item_behavior_types"),
+    keyOf("quasar.api", "item_behavior_type"),
     "quasar.api"
 ) {
     /**

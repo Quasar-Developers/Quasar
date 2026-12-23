@@ -1,9 +1,7 @@
 package net.quasarmc.quasar.api.registration.events
 
 import net.quasarmc.quasar.api.registration.ICustomRegistry
-import net.quasarmc.quasar.api.registration.SimpleCustomRegistry
 import net.quasarmc.quasar.api.registration.registries.CustomRegistryRegistry
-import org.bukkit.NamespacedKey
 import org.bukkit.event.Event
 import org.bukkit.event.HandlerList
 
@@ -30,38 +28,14 @@ class RegistryRegistrationEvent(
     /**
      * Register a new registry.
      *
-     * @param identifier The identifier of the new object
-     * @param value      The object to register
+     * @param value The registry to register
      *
      * @throws net.quasarmc.quasar.api.registration.exceptions.KeyAlreadyRegisteredException
      *         A value with the specified identifier has already been registered
      */
-    fun register(identifier: NamespacedKey, value: ICustomRegistry<*>) {
-        CustomRegistryRegistry[identifier] = value;
-    }
+    fun register(value: ICustomRegistry<*>)
+        = CustomRegistryRegistry.register(value)
 
-    /**
-     * Register a new registry.
-     *
-     * @param namespace  The namespace to register the new object under
-     * @param key        The key to register the new object as
-     * @param value      The object to register
-     *
-     * @throws net.quasarmc.quasar.api.registration.exceptions.KeyAlreadyRegisteredException
-     *         A value with the specified identifier has already been registered
-     */
-    fun register(namespace: String, key: String, value: ICustomRegistry<*>)
-        = register(NamespacedKey(namespace, key), value);
-
-    /**
-     * Register a new simple registry.
-     *
-     * @param registry The simple registry to register. It will be registered under the identifier specified
-     *                 when creating the registry.
-     *
-     * @throws net.quasarmc.quasar.api.registration.exceptions.KeyAlreadyRegisteredException
-     *         A value with the specified identifier has already been registered
-     */
-    fun register(registry: SimpleCustomRegistry<*>)
-        = register(registry.identifier, registry);
+    fun register(value: ICustomRegistry<*>, precedes: Set<ICustomRegistry<*>> = setOf(), follows: Set<ICustomRegistry<*>> = setOf())
+        = CustomRegistryRegistry.register(value, precedes, follows)
 }

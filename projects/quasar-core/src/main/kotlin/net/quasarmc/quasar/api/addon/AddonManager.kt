@@ -4,13 +4,10 @@ import net.quasarmc.quasar.api.addon.exceptions.AddonRegistrationException
 import net.quasarmc.quasar.api.addon.registries.AddonRegistry
 import net.quasarmc.quasar.core.QuasarPlugin
 import org.bukkit.Bukkit
-import org.bukkit.NamespacedKey
-import org.bukkit.Server
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.server.PluginEnableEvent
 import org.bukkit.event.server.ServerLoadEvent
-import org.bukkit.event.world.WorldInitEvent
 
 /**
  * Central class to manage all Quasar API addons and their life-cycles.
@@ -31,7 +28,7 @@ object AddonManager : Listener {
         if (addonsFinalized)
             throw AddonRegistrationException("Attempted to register an addon after bootstrapping")
 
-        AddonRegistry[addon.identifier] = addon
+        AddonRegistry.register(addon.identifier, addon)
     }
 
     /**

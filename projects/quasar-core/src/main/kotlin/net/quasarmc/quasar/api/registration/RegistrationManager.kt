@@ -1,11 +1,11 @@
 package net.quasarmc.quasar.api.registration
 
-import net.quasarmc.quasar.core.QuasarPlugin
 import net.quasarmc.quasar.api.registration.events.BeginReloadEvent
 import net.quasarmc.quasar.api.registration.events.EndReloadEvent
 import net.quasarmc.quasar.api.registration.events.RegistrationEvent
 import net.quasarmc.quasar.api.registration.events.RegistryRegistrationEvent
 import net.quasarmc.quasar.api.registration.registries.CustomRegistryRegistry
+import net.quasarmc.quasar.core.QuasarPlugin
 
 /**
  * Singleton for managing the Quasar API's registration system lifecycle
@@ -24,21 +24,43 @@ object RegistrationManager {
 
         BeginReloadEvent(init).callEvent()
 
-        // purge registries
-        for ((key, registry) in CustomRegistryRegistry) {
-            if (registry == CustomRegistryRegistry ||
-                !init && registry !is IReloadableCustomRegistry)
-                continue
+        // purge registries if reloading
+        if (!init) {
+            for ((key, registry) in CustomRegistryRegistry) {
+                if (registry !is IReloadableCustomRegistry ||
+                    registry is IManagedRegistry)
+                    continue
 
-            registry.removeAll()
+                registry.reset()
+            }
+
+            CustomRegistryRegistry.reset()
         }
-        CustomRegistryRegistry.removeAll()
 
         // load new registries
         RegistryRegistrationEvent(init).callEvent()
+        CustomRegistryRegistry.freeze()
 
-        // load new registry data
-        RegistrationEvent(init).callEvent()
+        // load registry data
+        for ((_, registry) in CustomRegistryRegistry.orderedIterator()) {
+            if (
+                (init || registry is IReloadableCustomRegistry) &&
+                registry !is IManagedRegistry
+            ) {
+                QuasarPlugin.LOGGER.info("Registering ${registry.key}")
+                RegistrationEvent(registry).callEvent()
+            }
+        }
+
+        for ((_, registry) in CustomRegistryRegistry.orderedIterator()) {
+            if (
+                (init || registry is IReloadableCustomRegistry) &&
+                registry !is IManagedRegistry
+            ) {
+                QuasarPlugin.LOGGER.info("Freezing ${registry.key}")
+                registry.freeze()
+            }
+        }
 
         // registration done
         EndReloadEvent(init).callEvent()

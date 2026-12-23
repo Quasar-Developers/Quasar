@@ -9,7 +9,11 @@ import net.quasarmc.quasar.api.registration.SimpleCustomRegistry
 import org.bukkit.Material
 import org.bukkit.inventory.ItemRarity
 
-object CustomItemRegistry : SimpleCustomRegistry<CustomItem>(keyOf("quasar", "items"), "quasar.api") {
+object CustomItemRegistry : SimpleCustomRegistry<CustomItem>(keyOf("quasar.api", "item"), "quasar.api") {
+    val TAG_DEBUG_ITEMS = tagHardcoded("debug_items") {
+        member(DEBUG_ITEM)
+    }
+
     val DEBUG_ITEM = registerHardcoded("debug_item") {
         CustomItem.Builder(keyOf("quasar.api", "debug_item"), Material.POISONOUS_POTATO)
             .setComponent(DataComponentTypes.ITEM_MODEL, keyOf("quasar", "debug"))
