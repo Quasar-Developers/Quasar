@@ -2,12 +2,16 @@ package net.quasarmc.quasar.api
 
 import com.mojang.brigadier.StringReader
 import io.papermc.paper.datacomponent.item.ItemLore
+import io.papermc.paper.math.Rotation
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.minimessage.MiniMessage
 import net.minecraft.resources.Identifier
 import org.bukkit.NamespacedKey
 import org.bukkit.block.Block
 import org.bukkit.block.data.BlockData
+import org.bukkit.util.Vector
+import kotlin.math.cos
+import kotlin.math.sin
 
 /**
  * Shorthand for constructing a [NamespacedKey]
@@ -75,4 +79,18 @@ inline fun <reified TData : BlockData> Block.mutateDataIfMatches(mutator: (state
     this.blockData = data.apply(mutator)
 
     return this
+}
+
+/**
+ * Convert a rotation into a vector
+ */
+fun Rotation.toVector(): Vector {
+    val yawRad = (yaw() + 90) / 180 * Math.PI
+    val pitchRad = pitch() / 180 * Math.PI
+
+    return Vector(
+        cos(yawRad) * cos(-pitchRad),
+        sin(-pitchRad),
+        sin(yawRad) * cos(-pitchRad)
+    )
 }
