@@ -83,7 +83,7 @@
   with a return or break.
 
   ```kotlin
-  if (!bad)
+  if (!condition)
     return
   
   // rest of code
