@@ -50,6 +50,7 @@
   inside a group should follow the aforementioned organization, even if the group
   itself does not. 
   - Large groups should be surrounded by region comments in the following format.
+    
     ```kotlin
     //#region <group description>
     
@@ -60,6 +61,7 @@
 - Unless an expression-style member function consists of a single call to another
   similar function (such as an overload,) it should have its type explicitly specified
   to avoid accidentally changing it.
+
   ```kotlin
   // good
   fun add(a: Int, b: Int): Int
@@ -74,11 +76,12 @@
     = doThing(a, b.idk(c))
   ```
 
-### Control Flow Statements
+### Code Style
 
 - Avoid heavily nested blocks when possible. If an entire method or block would
   be within a sub-block, invert the condition of the sub-block's statement and replace
   with a return or break.
+
   ```kotlin
   if (!bad)
     return
@@ -95,6 +98,7 @@
   ```
 - Single line if statements with a single block and no else/else-if chain should be
   placed on the following line without braces.
+
   ```kotlin
   if (whatever)
     doThing()
@@ -103,6 +107,7 @@
   after the `&&` or `||`. If a if statement contains many or expressions, multiple parts
   of an and expression can be kept on the same line. Long if statements should end with a
   block, even if no else/else-if statements follow.
+
   ```kotlin
   if (
     condition1 ||
@@ -111,5 +116,27 @@
     condition5
   ) {
     doThing()
+  }
+  ```
+- Blocks should not contain extra whitespace between its start and end and the code inside
+  it.
+
+  ```kotlin
+  // do not do this
+  {
+  
+    // code
+  
+  }
+  ```
+- Blocks should start on the same line as the structure or statement that they are attached
+  to. If a block follows a set of arguments that have been split across multiple lines, the
+  closing parenthesis and open brace should be placed on the same line.
+
+  ```kotlin
+  class Class (
+    val property: Int
+  ) {
+    val member = 0
   }
   ```
