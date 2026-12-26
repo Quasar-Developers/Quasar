@@ -53,6 +53,13 @@ Addons can add objects to custom registries through two means:
 and work the same way that a `SimpleCustomRegistry` does, just outside a custom
 registry class.
 
+## Using Registered Resources
+
+Holding references to registered resources directly means that your code will
+break when custom registries are reloaded. Instead, you should use a
+`CustomResourcePointer`, which will automatically fetch the correct object
+from the registry for you.
+
 ## Custom Registry Tags
 
 Addons can group data in registries using registry tags. Tags are addressed
@@ -64,28 +71,21 @@ Quasar's tags do not work the same way as vanilla Minecraft's tags. Notably,
 Quasar does not store the order in which members are added to tags, so using tags
 to do things like define the order in which enchantments are displayed is not
 possible. This was done to improve performance for the vast majority of non-ordered
-tags, which are primarily used for `contains` operations. Tags do not exist during
-registration, only the pointers to the tags created by hardcoded registry loaders.
-Tags are computed by the registry objects when they are frozen.
+tags, which are primarily used for `contains` operations. As with registry values,
+only the pointers to the tags created by hardcoded registry loaders exist during
+registration. Tags are computed by the registry singletons when they are frozen.
 
 Tags can be created or edited with a `HardcodedCustomRegistryLoader` using
 the `modifyTag` function, which returns a pointer to the tag. `modifyTag` accepts
 a lambda which allows you to add members with the `member` and `memberRaw`
-function and copy data from other tags using the `reference` and `referenceRaw`
+functions and copy data from other tags using the `reference` and `referenceRaw`
 functions.
 
 Tags can be checked by either calling `contains` on the pointer or using the
 kotlin `in` syntax against the pointer. Members of a tag can be fetched using
 the tag pointer's `get` function. A namespaced key to a tag can be checked
 by calling `checkTag` and `getTagFlat`(`orNull`) on the tag's registry, but this
-should be avoided when possible for the aforementioned reason.
-
-## Using Registered Resources
-
-Holding references to registered resources directly means that your code will
-break when custom registries are reloaded. Instead, you should use a
-`CustomResourcePointer`, which will automatically fetch the correct object
-from the registry for you.
+should be avoided when possible to avoid making mistakes.
 
 ## Registries managed by game systems
 
@@ -94,4 +94,4 @@ lifecycle and load/reload data at a different time. For example, the custom
 registry registry needs to load all of its data before every other registry
 so that the registry manager can find the registries it manages. A registry
 can implement `IManagedCustomRegistry` in order to signal to the registry
-manager that it should not interfere with its separate lifecycle.
+manager that it should not interfere with its lifecycle.
