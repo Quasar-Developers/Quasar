@@ -1,6 +1,6 @@
 # Quasar Style Guide
 
-> [!CAUTION] \  
+> [!CAUTION]
 > work in progress (TODO(XWH)) \
 > lets try to keep this up to date. okay?
 
