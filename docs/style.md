@@ -1,7 +1,7 @@
 # Quasar Style Guide
 
-> [!TODO]
-> TODO(XWH): finish.
+> [!CAUTION] \  
+> work in progress (TODO(XWH)) \
 > lets try to keep this up to date. okay?
 
 ## Codebase Organization
