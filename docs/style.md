@@ -6,7 +6,6 @@
 
 ## Codebase Organization
 
-- All Quasar-specific packages should be within the prefix `net.quasarmc.quasar`.
 - Features should be broken into separate packages based off what they do, rather
   than what they are: `net.quasarmc.quasar.[addon].[feature].[featureclasses]`.
   - Components of large features should be broken into smaller sub-feature packages.
@@ -46,10 +45,10 @@
   - Private/protected functions
   - Public member classes
   - Private member classes
-- In large classes, closely-related members should be grouped together. Members
+- In large classes, closely related members should be grouped together. Members
   inside a group should follow the aforementioned organization, even if the group
   itself does not. 
-  - Large groups should be surrounded by region comments in the following format.
+  - Large groups should be surrounded by region comments in the following format:
     
     ```kotlin
     //#region <group description>
@@ -78,9 +77,30 @@
 
 ### Code Style
 
+- Blocks should not contain extra whitespace between their start, end, and the code inside them.
+
+  ```kotlin
+  // do not do this
+  {
+  
+    // code
+  
+  }
+  ```
+- Blocks should start on the same line as the structures or statements that they are attached
+  to. If a block follows a set of arguments that have been split across multiple lines, the
+  closing parenthesis and open brace should be placed on the same line.
+
+  ```kotlin
+  class Class (
+    val property: Int
+  ) {
+    val member = 0
+  }
+  ```
 - Avoid heavily nested blocks when possible. If an entire method or block would
   be within a sub-block, invert the condition of the sub-block's statement and replace
-  with a return or break.
+  it with a return or break.
 
   ```kotlin
   if (!condition)
@@ -96,16 +116,16 @@
     // rest of code
   }
   ```
-- Single line if statements with a single block and no else/else-if chain should be
-  placed on the following line without braces.
+- Single line if statements with a single block and no else/else-if chain should have their
+  code placed on the following line without braces.
 
   ```kotlin
   if (whatever)
     doThing()
   ```
-- Long if statements should be broken into multiple line, with each new line starting
-  after the `&&` or `||`. If a if statement contains many or expressions, multiple parts
-  of an and expression can be kept on the same line. Long if statements should end with a
+- Long if statements should be broken into multiple lines, with each new line starting
+  after the `&&` or `||`. If an if statement contains many `||` expressions, multiple parts
+  of an `&&` expression can be kept on the same line. Long if statements should end with a
   block, even if no else/else-if statements follow.
 
   ```kotlin
@@ -116,27 +136,5 @@
     condition5
   ) {
     doThing()
-  }
-  ```
-- Blocks should not contain extra whitespace between its start and end and the code inside
-  it.
-
-  ```kotlin
-  // do not do this
-  {
-  
-    // code
-  
-  }
-  ```
-- Blocks should start on the same line as the structure or statement that they are attached
-  to. If a block follows a set of arguments that have been split across multiple lines, the
-  closing parenthesis and open brace should be placed on the same line.
-
-  ```kotlin
-  class Class (
-    val property: Int
-  ) {
-    val member = 0
   }
   ```
