@@ -124,13 +124,13 @@ class QuasarPlugin(
                         "83c68ac6d592a17f0c369ab642cb29455749a283"
                     )
                 ))
-                /* ev.register(QuasarResourcePack(
+                ev.register(QuasarResourcePack(
                     keyOf("quasar.core", "core_nonfree"),
                     RemoteResourcePackSource(
                         "https://cdn.quasarmc.net/nonfree.zip",
-                        "0000000000000000000000000000000000000000"
+                        "38ca1d9ab6f98eafb6541b50af0176a92024773a"
                     )
-                )) */
+                ))
                 ev.register(QuasarResourcePack(
                     keyOf("xwashereremovethis", "leafia_extra_stuff_unmerged_todo_holy_shit"),
                     RemoteResourcePackSource(
