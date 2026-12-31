@@ -11,6 +11,7 @@ import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
+import org.bukkit.event.player.PlayerJoinEvent
 import java.io.File
 import java.util.*
 
@@ -64,6 +65,11 @@ object ResourceManager : Listener {
         }
     }
 
+    @EventHandler
+    fun onPlayerJoin(ev: PlayerJoinEvent) {
+        resendResourcePacks(ev.player)
+    }
+
     fun resendResourcePacks(pl: Player) {
         pl.clearResourcePacks()
 
@@ -72,8 +78,10 @@ object ResourceManager : Listener {
                 UUID.nameUUIDFromBytes(key.toString().toByteArray()),
                 pack.url,
                 pack.sha,
-                null,
-                true
+                if (Bukkit.getServer().resourcePackPrompt != "") {
+                    Bukkit.getServer().resourcePackPrompt
+                } else null,
+                Bukkit.getServer().isResourcePackRequired
             )
         }
     }
