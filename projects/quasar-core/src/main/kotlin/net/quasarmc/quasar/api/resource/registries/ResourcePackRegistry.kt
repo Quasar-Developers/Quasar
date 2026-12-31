@@ -20,6 +20,9 @@ object ResourcePackRegistry : BareCustomRegistry<QuasarResourcePack>(
     lateinit var cache: Map<NamespacedKey, CachedResourcePackData>
         private set
 
+    lateinit var cacheByHash: Map<String, CachedResourcePackData>
+        private set
+
     override fun reset() {
         this.data.clear()
         this.tags.clear()
@@ -30,21 +33,27 @@ object ResourcePackRegistry : BareCustomRegistry<QuasarResourcePack>(
         super.freeze()
 
         val newCache = HashMap<NamespacedKey, CachedResourcePackData>()
+        val newCacheByHash = HashMap<String, CachedResourcePackData>()
         for ((key, pack) in this) {
-            newCache[key] = when (val data = pack.source.provideData()) {
+            val hash = pack.source.provideSHA()
+            val data = when (val data = pack.source.provideData()) {
                 is ResourcePackData.Redirect -> CachedResourcePackData(
                     data.url,
                     null,
-                    pack.source.provideSHA())
+                    hash)
                 is ResourcePackData.Buffer -> CachedResourcePackData(
-                    QuasarPlugin.plugin.config.getString("web.baseURL")!! + "/quasar.api:resources/" + key,
+                    QuasarPlugin.plugin.config.getString("web.baseURL")!! + "quasar.api:resource_pack/" + hash.toHexString(),
                     data.buffer,
-                    pack.source.provideSHA()
+                    hash
                 )
                 else -> throw RuntimeException("unreachable")
             }
+
+            newCache[key] = data
+            newCacheByHash[hash.toHexString()] = data
         }
         cache = newCache
+        cacheByHash = newCacheByHash
     }
 
     /**

@@ -25,6 +25,7 @@ import net.quasarmc.quasar.api.resource.QuasarResourcePack
 import net.quasarmc.quasar.api.resource.ResourceManager
 import net.quasarmc.quasar.api.resource.events.ResourcePackRegistrationEvent
 import net.quasarmc.quasar.api.resource.registries.ResourcePackRegistry
+import net.quasarmc.quasar.api.resource.sources.BufferResourcePackSource
 import net.quasarmc.quasar.api.resource.sources.RemoteResourcePackSource
 import net.quasarmc.quasar.api.web.WebManager
 import net.quasarmc.quasar.api.web.registries.WebHandlerRegistry
@@ -113,16 +114,28 @@ class QuasarPlugin(
             fun onRegisterResourcePacks(ev: ResourcePackRegistrationEvent) {
                 ev.register(QuasarResourcePack(
                     keyOf("quasar.core", "core_resources"),
+                    BufferResourcePackSource(plugin.getResource("resources.zip")?.readBytes()
+                        ?: throw RuntimeException("Embedded resource pack is missing, this should not be possible."))
+                ))
+                ev.register(QuasarResourcePack(
+                    keyOf("quasar.core", "core_resources_remote"),
                     RemoteResourcePackSource(
                         "https://cdn.quasarmc.net/resources.zip",
                         "83c68ac6d592a17f0c369ab642cb29455749a283"
                     )
                 ))
-                ev.register(QuasarResourcePack(
+                /* ev.register(QuasarResourcePack(
                     keyOf("quasar.core", "core_nonfree"),
                     RemoteResourcePackSource(
                         "https://cdn.quasarmc.net/nonfree.zip",
                         "0000000000000000000000000000000000000000"
+                    )
+                )) */
+                ev.register(QuasarResourcePack(
+                    keyOf("xwashereremovethis", "leafia_extra_stuff_unmerged_todo_holy_shit"),
+                    RemoteResourcePackSource(
+                        "https://cdn.quasarmc.net/copper.zip",
+                        "7806ffe01d34a9bab49e606d78562591f09ba604"
                     )
                 ))
             }
