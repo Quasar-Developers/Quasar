@@ -17,7 +17,7 @@ import org.bukkit.NamespacedKey
 object ResourcePackRegistry : BareCustomRegistry<QuasarResourcePack>(
     keyOf("quasar.api", "resource_pack"),
 ), IReloadableCustomRegistry<QuasarResourcePack>, IManagedRegistry<QuasarResourcePack> {
-    var cache = HashMap<NamespacedKey, CachedResourcePackData>()
+    lateinit var cache: Map<NamespacedKey, CachedResourcePackData>
         private set
 
     override fun reset() {
@@ -29,8 +29,9 @@ object ResourcePackRegistry : BareCustomRegistry<QuasarResourcePack>(
     override fun freeze() {
         super.freeze()
 
+        val newCache = HashMap<NamespacedKey, CachedResourcePackData>()
         for ((key, pack) in this) {
-            cache[key] = when (val data = pack.source.provideData()) {
+            newCache[key] = when (val data = pack.source.provideData()) {
                 is ResourcePackData.Redirect -> CachedResourcePackData(
                     data.url,
                     null,
@@ -43,6 +44,7 @@ object ResourcePackRegistry : BareCustomRegistry<QuasarResourcePack>(
                 else -> throw RuntimeException("unreachable")
             }
         }
+        cache = newCache
     }
 
     /**
