@@ -1,4 +1,4 @@
-package net.quasarmc.quasar.api.resource.pack
+package net.quasarmc.quasar.api.resource
 
 import org.bukkit.NamespacedKey
 
