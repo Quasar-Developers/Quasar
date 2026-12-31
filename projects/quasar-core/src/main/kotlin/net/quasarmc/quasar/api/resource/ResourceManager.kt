@@ -3,7 +3,6 @@ package net.quasarmc.quasar.api.resource
 import net.quasarmc.quasar.api.registration.events.EndReloadEvent
 import net.quasarmc.quasar.api.resource.events.ResourcePackRegistrationEvent
 import net.quasarmc.quasar.api.resource.registries.ResourcePackRegistry
-import net.quasarmc.quasar.core.QuasarPlugin
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
@@ -29,11 +28,11 @@ object ResourceManager : Listener {
     fun resendResourcePacks(pl: Player) {
         pl.clearResourcePacks()
 
-        for ((key, pack) in ResourcePackRegistry) {
+        for ((key, pack) in ResourcePackRegistry.cache) {
             pl.addResourcePack(
                 UUID.nameUUIDFromBytes(key.toString().toByteArray()),
-                QuasarPlugin.plugin.config.getString("web.baseURL")!! + "/quasar.api:resources/" + key,
-                pack.source.provideSHA(),
+                pack.url,
+                pack.sha,
                 null,
                 true
             )

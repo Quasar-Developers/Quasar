@@ -21,12 +21,11 @@ import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.RegistrationManager
 import net.quasarmc.quasar.api.registration.events.RegistryRegistrationEvent
 import net.quasarmc.quasar.api.registration.registries.CustomRegistryRegistry
-import net.quasarmc.quasar.api.resource.IResourcePackSource
 import net.quasarmc.quasar.api.resource.QuasarResourcePack
 import net.quasarmc.quasar.api.resource.ResourceManager
-import net.quasarmc.quasar.api.resource.ResourcePackData
 import net.quasarmc.quasar.api.resource.events.ResourcePackRegistrationEvent
 import net.quasarmc.quasar.api.resource.registries.ResourcePackRegistry
+import net.quasarmc.quasar.api.resource.sources.RemoteResourcePackSource
 import net.quasarmc.quasar.api.web.WebManager
 import net.quasarmc.quasar.api.web.registries.WebHandlerRegistry
 import net.quasarmc.quasar.core.administration.commands.CommandObject
@@ -114,15 +113,17 @@ class QuasarPlugin(
             fun onRegisterResourcePacks(ev: ResourcePackRegistrationEvent) {
                 ev.register(QuasarResourcePack(
                     keyOf("quasar.core", "core_resources"),
-                    object : IResourcePackSource {
-                        override fun provideData(): ResourcePackData {
-                            TODO("Not yet implemented")
-                        }
-
-                        override fun provideSHA(): ByteArray {
-                            return byteArrayOf(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-                        }
-                    }
+                    RemoteResourcePackSource(
+                        "https://cdn.quasarmc.net/resources.zip",
+                        "83c68ac6d592a17f0c369ab642cb29455749a283"
+                    )
+                ))
+                ev.register(QuasarResourcePack(
+                    keyOf("quasar.core", "core_nonfree"),
+                    RemoteResourcePackSource(
+                        "https://cdn.quasarmc.net/nonfree.zip",
+                        "0000000000000000000000000000000000000000"
+                    )
                 ))
             }
         }, this)
