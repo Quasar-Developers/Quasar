@@ -8,3 +8,9 @@ web:
 
   # The base URL that the integrated webserver is exposed to the public internet on.
   baseURL: http://example.invalid/
+
+# Resource pack configuration
+resource:
+  # Array of resource packs to be loaded from a file or url
+  # Files consist of a single "file" property, URLs consist of a "url" and "hash".
+  resource-packs: []
