@@ -5,3 +5,6 @@ web:
 
   # The IP address to bind to. Change this if using a reverse proxy.
   address: 0.0.0.0
+
+  # The base URL that the integrated webserver is exposed to the public internet on.
+  baseURL: http://example.com/
