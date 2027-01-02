@@ -17,9 +17,15 @@ import net.quasarmc.quasar.api.addon.registries.AddonRegistry
 import net.quasarmc.quasar.api.item.CustomItemManager
 import net.quasarmc.quasar.api.item.registries.CustomItemBehaviorTypeRegistry
 import net.quasarmc.quasar.api.item.registries.CustomItemRegistry
+import net.quasarmc.quasar.api.keyOf
 import net.quasarmc.quasar.api.registration.RegistrationManager
 import net.quasarmc.quasar.api.registration.events.RegistryRegistrationEvent
 import net.quasarmc.quasar.api.registration.registries.CustomRegistryRegistry
+import net.quasarmc.quasar.api.resource.QuasarResourcePack
+import net.quasarmc.quasar.api.resource.ResourceManager
+import net.quasarmc.quasar.api.resource.events.ResourcePackRegistrationEvent
+import net.quasarmc.quasar.api.resource.registries.ResourcePackRegistry
+import net.quasarmc.quasar.api.resource.sources.BufferResourcePackSource
 import net.quasarmc.quasar.api.web.WebManager
 import net.quasarmc.quasar.api.web.registries.WebHandlerRegistry
 import net.quasarmc.quasar.core.administration.commands.CommandObject
@@ -89,6 +95,7 @@ class QuasarPlugin(
         server.pluginManager.registerEvents(CoreCustomItems.loader, this)
         server.pluginManager.registerEvents(CustomItemManager, this)
         server.pluginManager.registerEvents(FakeOperatorPermissionsManager, this)
+        server.pluginManager.registerEvents(ResourceManager, this)
         server.pluginManager.registerEvents(ServerListPingManager, this)
         server.pluginManager.registerEvents(WebManager, this)
         server.pluginManager.registerEvents(object : Listener {
@@ -98,7 +105,17 @@ class QuasarPlugin(
                 ev.register(CustomItemBehaviorTypeRegistry)
                 ev.register(CustomItemRegistry, follows = setOf(CustomItemBehaviorTypeRegistry))
                 ev.register(CustomRegistryRegistry);
+                ev.register(ResourcePackRegistry)
                 ev.register(WebHandlerRegistry)
+            }
+
+            @EventHandler
+            fun onRegisterResourcePacks(ev: ResourcePackRegistrationEvent) {
+                ev.register(QuasarResourcePack(
+                    keyOf("quasar.core", "core_resources"),
+                    BufferResourcePackSource(plugin.getResource("resources.zip")?.readBytes()
+                        ?: throw RuntimeException("Embedded resource pack is missing, this should not be possible."))
+                ))
             }
         }, this)
 

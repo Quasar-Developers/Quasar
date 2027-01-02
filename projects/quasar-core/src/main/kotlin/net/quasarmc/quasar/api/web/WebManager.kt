@@ -1,5 +1,6 @@
 package net.quasarmc.quasar.api.web
 
+import com.sun.net.httpserver.HttpContext
 import com.sun.net.httpserver.HttpServer
 import net.quasarmc.quasar.api.registration.events.EndReloadEvent
 import net.quasarmc.quasar.api.web.registries.WebHandlerRegistry
@@ -14,6 +15,8 @@ import java.net.InetSocketAddress
 object WebManager : Listener {
     lateinit var server: HttpServer
 
+    val contexts = ArrayList<HttpContext>()
+
     fun init() {
         server = HttpServer.create(InetSocketAddress(
             QuasarPlugin.plugin.config.getString("web.address"),
@@ -24,10 +27,18 @@ object WebManager : Listener {
 
     @EventHandler
     fun onRegistryReload(ev: EndReloadEvent) {
+        for (context in contexts)
+            server.removeContext(context)
+        contexts.clear()
+
         for ((identifier, handler) in WebHandlerRegistry) {
-            server.createContext("/$identifier/") {
-                handler.handle(it)
-            }
+            contexts.add(server.createContext("/$identifier/") {
+                try {
+                    handler.handle(it)
+                } catch (e: Exception) {
+                    QuasarPlugin.LOGGER.severe("Error in web handler $identifier:\n${e.stackTraceToString()}")
+                }
+            })
         }
     }
 }

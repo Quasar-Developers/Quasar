@@ -63,6 +63,10 @@ tasks.processResources {
     filesMatching("paper-plugin.yml") {
         expand(buildMetaProperties)
     }
+
+    from(packageResourcePack) {
+        rename { "resources.zip" }
+    }
 }
 
 val processTemplates = tasks.register<Copy>("processTemplates") {
